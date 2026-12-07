@@ -4,18 +4,25 @@ A DNA sequence analysis and molecular cloning application for macOS, built as a 
 
 ## Download and Install
 
-Download the latest version from the **[Releases](https://github.com/pcm1957/Cloner64/releases)** page, unzip it, and move **Cloner 64** to your Applications folder. A full user handbook (PDF) is included with each release.
+1. Download the latest version from the **[Releases](https://github.com/pcm1957/Cloner64/releases)** page and unzip it.
+2. Drag **Cloner 64** into your **Applications** folder.
+3. Clear the download marker, as below, then open it normally.
 
-Cloner 64 is not signed with an Apple Developer certificate, so macOS blocks it the first time you open it:
+A full user handbook (PDF) is attached to each release, and is also inside the app under Help › Cloner 64 Help.
 
-- **macOS 14 and earlier:** right-click Cloner 64, choose **Open**, then click **Open** again.
-- **macOS 15 (Sequoia) and later:** the app may show in the Dock but never open a window. Open Terminal, type the following (including the space at the end, without pressing Return):
+Cloner 64 is not signed with an Apple Developer certificate, so macOS blocks it the first time you open it.
 
-  ```
-  xattr -dr com.apple.quarantine 
-  ```
+**On macOS 14 and earlier:** right-click Cloner 64 in your Applications folder, choose **Open**, then click **Open** again in the dialogue that appears. That's all.
 
-  then drag Cloner 64 from Finder into the Terminal window and press Return. This removes the download quarantine marker from Cloner 64 only; it changes no security settings. If you see "Operation not permitted", switch on Terminal under System Settings → Privacy & Security → App Management and try again.
+**On macOS 15 (Sequoia) and later** that no longer works — the app may appear in the Dock but never open a window. Instead open Terminal (Applications › Utilities › Terminal), copy the line below, paste it in, and press Return:
+
+```
+xattr -dr com.apple.quarantine "/Applications/Cloner 64.app"
+```
+
+Copy the whole line including the quote marks — they are needed because of the space in "Cloner 64". If it worked, nothing is printed and you simply get a fresh prompt; Cloner 64 will then open normally. If Terminal says "Operation not permitted", switch Terminal on under System Settings → Privacy & Security → App Management and run the line again.
+
+This removes the download quarantine marker from Cloner 64 only. It changes no other security setting.
 
 ## Features
 
