@@ -46,6 +46,7 @@
 		E86488DD30532F64005E5B1C /* EnzymeStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E86488DC30532F64005E5B1C /* EnzymeStore.swift */; };
 		E87B681F2F57754F004505C7 /* ProteinSequence.swift in Sources */ = {isa = PBXBuildFile; fileRef = E87B681E2F57754F004505C7 /* ProteinSequence.swift */; };
 		E8A4C487302649CE00BA1E3E /* Cloner_64_Handbook.pdf in Resources */ = {isa = PBXBuildFile; fileRef = E8A4C486302649CE00BA1E3E /* Cloner_64_Handbook.pdf */; };
+		E8CA5F8730C5E634007BCF31 /* Cloner64.icns in Resources */ = {isa = PBXBuildFile; fileRef = E8CA5F8630C5E634007BCF31 /* Cloner64.icns */; };
 		E8E1437A2F33CBF6000FF552 /* SequenceManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8E143792F33CBF6000FF552 /* SequenceManager.swift */; };
 		E8E143802F33FCC8000FF552 /* XDNAParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8E143692F33C4B3000FF552 /* XDNAParser.swift */; };
 		E8E143862F33FF20000FF552 /* DNASequence.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8E143852F33FF20000FF552 /* DNASequence.swift */; };
@@ -100,6 +101,7 @@
 		E87B681E2F57754F004505C7 /* ProteinSequence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProteinSequence.swift; sourceTree = "<group>"; };
 		E8A4C486302649CE00BA1E3E /* Cloner_64_Handbook.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = Cloner_64_Handbook.pdf; sourceTree = "<group>"; };
 		E8C1E02E2F83020300C23C96 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		E8CA5F8630C5E634007BCF31 /* Cloner64.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = Cloner64.icns; sourceTree = "<group>"; };
 		E8E1432C2F336102000FF552 /* Cloner 64.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Cloner 64.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		E8E143692F33C4B3000FF552 /* XDNAParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = XDNAParser.swift; sourceTree = "<group>"; };
 		E8E143792F33CBF6000FF552 /* SequenceManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SequenceManager.swift; sourceTree = "<group>"; };
@@ -148,6 +150,7 @@
 		E801F63C3058648B002FA9A5 /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				E8CA5F8630C5E634007BCF31 /* Cloner64.icns */,
 				E801F6203058648B002FA9A5 /* ContextHelp */,
 				E801F6213058648B002FA9A5 /* AlignTwoSequencesView.swift */,
 				E801F6233058648B002FA9A5 /* Cloner64App.swift */,
@@ -312,6 +315,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				E8CA5F8730C5E634007BCF31 /* Cloner64.icns in Resources */,
 				E801F65C3058648B002FA9A5 /* ContextHelp_Instructions_1.md in Resources */,
 				E8A4C487302649CE00BA1E3E /* Cloner_64_Handbook.pdf in Resources */,
 			);
@@ -506,7 +510,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 6;
+				CURRENT_PROJECT_VERSION = 7;
 				DEAD_CODE_STRIPPING = YES;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -535,7 +539,7 @@
 					"@executable_path/Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 13.5;
-				MARKETING_VERSION = 1.5;
+				MARKETING_VERSION = 1.6;
 				PRODUCT_BUNDLE_IDENTIFIER = io.github.pcm1957.Cloner64;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -557,7 +561,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 6;
+				CURRENT_PROJECT_VERSION = 7;
 				DEAD_CODE_STRIPPING = YES;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -586,7 +590,7 @@
 					"@executable_path/Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 13.5;
-				MARKETING_VERSION = 1.5;
+				MARKETING_VERSION = 1.6;
 				PRODUCT_BUNDLE_IDENTIFIER = io.github.pcm1957.Cloner64;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
