@@ -50,7 +50,7 @@ Cloner 64 is not signed with an Apple Developer certificate, so macOS blocks it 
 ### Restriction Enzymes
 - About 160 enzymes, with isoschizomers consolidated and methylation sensitivity data
 - Add, edit or remove enzymes; changes are saved and can be exported or imported
-- **My Enzymes** — star the enzymes in your freezer and limit suggestions to them
+- **My Enzymes** — star the enzymes in your freezer and limit suggestions to them, throughout the app; clear the whole list in one step to start again
 - Site Usage table (cut positions, fragment sizes, methylation flags)
 - Compatible Cohesive Ends reference (e.g. BamHI + BglII)
 
@@ -129,6 +129,6 @@ Inspired by Serial Cloner, created by Franck Perez, and by Christian Marck's Str
 
 ---
 
-**Version**: 1.5  
-**Last Updated**: October 2026  
+**Version**: 1.6  
+**Last Updated**: December 2026  
 **Platform**: macOS 13.5+
