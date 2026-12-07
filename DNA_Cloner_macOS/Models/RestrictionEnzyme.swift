@@ -545,6 +545,21 @@ class RestrictionEnzymeDatabase: ObservableObject {
             myEnzymeNames.insert(name)
         }
     }
+
+    /// Empty the freezer list completely.
+    ///
+    /// Unstarring 24 enzymes one at a time is not a reasonable way to start
+    /// over, so this does it in one go. Enzymes themselves are untouched:
+    /// nothing is deleted from the database, only the stars are removed.
+    ///
+    /// The legacy UserDefaults key is REMOVED rather than set to an empty
+    /// array. `init` falls back to that key when the saved store has no
+    /// freezer list, so leaving a stale value behind would let a cleared list
+    /// come back at the next launch — the opposite of what clearing is for.
+    func clearMyEnzymes() {
+        myEnzymeNames = []                      // didSet persists the empty list
+        UserDefaults.standard.removeObject(forKey: "myEnzymeNames")
+    }
     
     // MARK: - Persistence
     //
