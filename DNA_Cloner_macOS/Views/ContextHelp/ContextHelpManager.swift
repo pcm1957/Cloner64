@@ -1412,6 +1412,10 @@ final class ContextHelpManager: ObservableObject {
             "My Enzymes Filter",
             "When ticked, shows only the enzymes you have starred — your personal freezer stock list. Untick to show the full database. Stars are toggled by clicking the ★ column in each row."
         ),
+        "enzlist.clearMyEnzymes": (
+            "Clear My Enzymes",
+            "Unstars every enzyme at once, leaving your freezer list empty so you can start again. No enzyme is deleted and nothing you have added or edited is affected — only the stars are removed. You are asked to confirm first, and the button is hidden when the list is already empty. Export My Enzymes first if you might want the list back, since this cannot be undone."
+        ),
         "enzlist.add": (
             "Add Enzyme",
             "Opens a form to add a new restriction enzyme to the database. Use this to enter an enzyme that is not in the built-in list, or to define a custom variant with non-standard cut positions."
@@ -1419,6 +1423,10 @@ final class ContextHelpManager: ObservableObject {
         "enzlist.delete": (
             "Delete Selected Enzyme",
             "Permanently removes the selected enzyme from the database. Built-in enzymes can be deleted here, but will reappear if you reset the database to defaults. Custom enzymes you have added are removed permanently."
+        ),
+        "enzlist.file": (
+            "Enzyme File",
+            "Moving your enzyme changes between machines, sharing them, or keeping a backup. Export writes the enzymes you have added, edited or deleted — and your ★ My Enzymes list — to a file; it does not export the whole built-in library. Import offers to merge that file with what you already have, or to replace your changes with it. Restore Built-in Defaults discards every addition and edit and brings back any built-in enzyme you deleted, leaving your ★ list alone. Your changes are saved automatically as you make them, so none of this is needed for ordinary use."
         ),
 
         // --- Enzyme Add / Edit sheet ---

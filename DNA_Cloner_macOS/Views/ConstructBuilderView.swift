@@ -131,6 +131,13 @@ struct ConstructBuilderView: View {
     // so opening the picker is instant rather than blocking on a full database scan.
     @State private var cachedEnzymeNames: [String] = []
 
+    // Observed so that starring or unstarring an enzyme elsewhere invalidates
+    // the cache above. Without this the picker kept showing the freezer list as
+    // it was when the window opened, and the two windows disagreed about what
+    // "My Enzymes" meant. The database only republishes when enzymes or stars
+    // actually change, so observing it costs nothing in normal use.
+    @ObservedObject private var enzymeDB = RestrictionEnzymeDatabase.shared
+
     private func refreshEnzymeNames() {
         guard let seq = activeSequence else { cachedEnzymeNames = []; return }
         let seqStr       = seq.sequence.uppercased()
@@ -333,6 +340,7 @@ struct ConstructBuilderView: View {
         .onChange(of: st.vectorSequenceID)    { _ in refreshEnzymeNames() }
         .onChange(of: st.insertSequenceID)    { _ in refreshEnzymeNames() }
         .onChange(of: useMyEnzymesOnly)    { _ in refreshEnzymeNames() }
+        .onChange(of: enzymeDB.myEnzymeNames) { _ in refreshEnzymeNames() }
         // Observe site selection notifications from the embedded map
         .onReceive(NotificationCenter.default.publisher(for: .constructSiteSelectionChanged)) { notification in
             guard let info = notification.userInfo,

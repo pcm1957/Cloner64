@@ -23,7 +23,6 @@ struct SequenceWindowRootView: View {
     
     @State private var windowSequenceID: UUID?
     @State private var didSetup = false
-    @ObservedObject private var helpManager = ContextHelpManager.shared
     
     /// Whether our window's sequence is an untouched empty placeholder
     private var windowSequenceIsEmpty: Bool {
@@ -36,10 +35,14 @@ struct SequenceWindowRootView: View {
         Group {
             if let id = windowSequenceID,
                let seq = sequenceManager.sequences.first(where: { $0.id == id }) {
-                SequenceEditorView(sequence: seq)
-                    .id(seq.id)
-                    .textSelection(.enabled)
-                    .navigationTitle(seq.name.isEmpty ? "Untitled Sequence" : seq.name)
+                VStack(spacing: 0) {
+                    SequenceActionBar(sequence: seq)
+                    Divider()
+                    SequenceEditorView(sequence: seq)
+                        .id(seq.id)
+                        .textSelection(.enabled)
+                }
+                .navigationTitle(seq.name.isEmpty ? "Untitled Sequence" : seq.name)
             } else {
                 VStack {
                     Spacer()
@@ -53,96 +56,6 @@ struct SequenceWindowRootView: View {
             if let id = windowSequenceID,
                let seq = sequenceManager.sequences.first(where: { $0.id == id }) {
                 WindowCloseGuard(sequence: seq, sequenceManager: sequenceManager)
-            }
-        }
-        .toolbar {
-            ToolbarItemGroup(placement: .automatic) {
-                if let id = windowSequenceID,
-                   let sequence = sequenceManager.sequences.first(where: { $0.id == id }) {
-                    Button(action: {
-                        FeatureCollectionWindowManager.shared.openWindow(for: sequence)
-                    }) {
-                        VStack(spacing: 1) {
-                            Image(systemName: "tag")
-                                .foregroundColor(.blue)
-                            Text("Feature Collection")
-                                .font(.caption2)
-                        }
-                    }
-                    .help("Open Feature Collection")
-                    .keyboardShortcut("f", modifiers: [.command, .shift])
-                    .contextHelp("toolbar.featureCollection")
-                    
-                    Button(action: {
-                        SequenceMapWindowManager.shared.openSequenceMapWindow(for: sequence)
-                    }) {
-                        VStack(spacing: 1) {
-                            Image(systemName: "list.bullet.rectangle")
-                                .foregroundColor(.green)
-                            Text("Sequence Map")
-                                .font(.caption2)
-                        }
-                    }
-                    .help("Open sequence map in new window")
-                    .keyboardShortcut("m", modifiers: [.command, .shift])
-                    .contextHelp("toolbar.sequenceMap")
-                    
-                    Button(action: {
-                        GraphicalMapWindowManager.shared.openGraphicalMapWindow(for: sequence)
-                    }) {
-                        VStack(spacing: 1) {
-                            Image(systemName: "circle.hexagonpath")
-                                .foregroundColor(.red)
-                            Text("Graphic Map")
-                                .font(.caption2)
-                        }
-                    }
-                    .help("Open graphical plasmid map in new window")
-                    .keyboardShortcut("g", modifiers: [.command, .shift])
-                    .contextHelp("toolbar.graphicMap")
-                    
-                    Button(action: {
-                        VirtualCutterWindowManager.shared.openWindow(sequenceManager: sequenceManager)
-                    }) {
-                        VStack(spacing: 1) {
-                            Image(systemName: "scissors")
-                                .foregroundColor(.orange)
-                            Text("Virtual Cutter")
-                                .font(.caption2)
-                        }
-                    }
-                    .help("Open Virtual Cutter")
-                    .keyboardShortcut("d", modifiers: [.command, .shift])
-                    .contextHelp("toolbar.virtualCutter")
-                    
-                    Button(action: {
-                        ConstructCheckWindowManager.shared.openWindow(for: sequence)
-                    }) {
-                        VStack(spacing: 1) {
-                            Image(systemName: "stethoscope")
-                                .foregroundColor(.teal)
-                            Text("Check Construct")
-                                .font(.caption2)
-                        }
-                    }
-                    .help("Recommend diagnostic digests to verify this construct")
-                    .contextHelp("toolbar.checkConstruct")
-                    
-                    Button(action: {
-                        helpManager.isEnabled.toggle()
-                    }) {
-                        VStack(spacing: 1) {
-                            Image(systemName: helpManager.isEnabled
-                                  ? "questionmark.circle.fill"
-                                  : "questionmark.circle")
-                                .foregroundColor(.purple)
-                            Text("Context Help")
-                                .font(.caption2)
-                        }
-                    }
-                    .help("Toggle Context Help (⇧⌘?)")
-                    .contextHelp("toolbar.contextHelpToggle")
-                }
             }
         }
         .onAppear {
@@ -204,16 +117,19 @@ struct SequenceWindowView: View {
     let sequenceID: UUID
     @EnvironmentObject var sequenceManager: SequenceManager
     @Environment(\.openWindow) private var openWindow
-    @ObservedObject private var helpManager = ContextHelpManager.shared
     
     var body: some View {
         Group {
             if let sequence = sequenceManager.sequences.first(where: { $0.id == sequenceID }) {
-                SequenceEditorView(sequence: sequence)
-                    .textSelection(.enabled)
-                    .frame(minWidth: 600, minHeight: 500)
-                    .navigationTitle(sequence.name.isEmpty ? "Untitled Sequence" : sequence.name)
-                    .background(WindowCloseGuard(sequence: sequence, sequenceManager: sequenceManager))
+                VStack(spacing: 0) {
+                    SequenceActionBar(sequence: sequence)
+                    Divider()
+                    SequenceEditorView(sequence: sequence)
+                        .textSelection(.enabled)
+                }
+                .frame(minWidth: 600, minHeight: 500)
+                .navigationTitle(sequence.name.isEmpty ? "Untitled Sequence" : sequence.name)
+                .background(WindowCloseGuard(sequence: sequence, sequenceManager: sequenceManager))
             } else {
                 VStack(spacing: 12) {
                     Image(systemName: "exclamationmark.triangle")
@@ -227,95 +143,6 @@ struct SequenceWindowView: View {
                         .foregroundColor(.secondary)
                 }
                 .frame(minWidth: 400, minHeight: 300)
-            }
-        }
-        .toolbar {
-            ToolbarItemGroup(placement: .automatic) {
-                if let sequence = sequenceManager.sequences.first(where: { $0.id == sequenceID }) {
-                    Button(action: {
-                        FeatureCollectionWindowManager.shared.openWindow(for: sequence)
-                    }) {
-                        VStack(spacing: 1) {
-                            Image(systemName: "tag")
-                                .foregroundColor(.blue)
-                            Text("Feature Collection")
-                                .font(.caption2)
-                        }
-                    }
-                    .help("Open Feature Collection")
-                    .keyboardShortcut("f", modifiers: [.command, .shift])
-                    .contextHelp("toolbar.featureCollection")
-                    
-                    Button(action: {
-                        SequenceMapWindowManager.shared.openSequenceMapWindow(for: sequence)
-                    }) {
-                        VStack(spacing: 1) {
-                            Image(systemName: "list.bullet.rectangle")
-                                .foregroundColor(.green)
-                            Text("Sequence Map")
-                                .font(.caption2)
-                        }
-                    }
-                    .help("Open sequence map in new window")
-                    .keyboardShortcut("m", modifiers: [.command, .shift])
-                    .contextHelp("toolbar.sequenceMap")
-                    
-                    Button(action: {
-                        GraphicalMapWindowManager.shared.openGraphicalMapWindow(for: sequence)
-                    }) {
-                        VStack(spacing: 1) {
-                            Image(systemName: "circle.hexagonpath")
-                                .foregroundColor(.red)
-                            Text("Graphic Map")
-                                .font(.caption2)
-                        }
-                    }
-                    .help("Open graphical plasmid map in new window")
-                    .keyboardShortcut("g", modifiers: [.command, .shift])
-                    .contextHelp("toolbar.graphicMap")
-                    
-                    Button(action: {
-                        VirtualCutterWindowManager.shared.openWindow(sequenceManager: sequenceManager)
-                    }) {
-                        VStack(spacing: 1) {
-                            Image(systemName: "scissors")
-                                .foregroundColor(.orange)
-                            Text("Virtual Cutter")
-                                .font(.caption2)
-                        }
-                    }
-                    .help("Open Virtual Cutter")
-                    .keyboardShortcut("d", modifiers: [.command, .shift])
-                    .contextHelp("toolbar.virtualCutter")
-                    
-                    Button(action: {
-                        ConstructCheckWindowManager.shared.openWindow(for: sequence)
-                    }) {
-                        VStack(spacing: 1) {
-                            Image(systemName: "stethoscope")
-                                .foregroundColor(.teal)
-                            Text("Check Construct")
-                                .font(.caption2)
-                        }
-                    }
-                    .help("Recommend diagnostic digests to verify this construct")
-                    .contextHelp("toolbar.checkConstruct")
-                    
-                    Button(action: {
-                        helpManager.isEnabled.toggle()
-                    }) {
-                        VStack(spacing: 1) {
-                            Image(systemName: helpManager.isEnabled
-                                  ? "questionmark.circle.fill"
-                                  : "questionmark.circle")
-                                .foregroundColor(.purple)
-                            Text("Context Help")
-                                .font(.caption2)
-                        }
-                    }
-                    .help("Toggle Context Help (⇧⌘?)")
-                    .contextHelp("toolbar.contextHelpToggle")
-                }
             }
         }
         .onAppear {
@@ -338,6 +165,115 @@ struct SequenceWindowView: View {
     }
 }
 
+
+
+// MARK: - Sequence Action Bar
+//
+// The six window buttons, in a band across the top of the window content.
+//
+// These used to live in the window's own toolbar, as a hand-built stack of an
+// icon with a caption underneath. macOS gives a toolbar a fixed height, and
+// that stack is taller than the space allowed, so on macOS 27 the captions were
+// drawn with their bottoms cut off. Shrinking the text would have bought a
+// release or two; the toolbar is Apple's to lay out, and a band inside our own
+// content is ours. The labels are now full size and cannot be clipped.
+//
+// One copy, used by both SequenceWindowRootView and SequenceWindowView. They
+// previously held identical copies of all six buttons, which is how they would
+// have drifted apart.
+struct SequenceActionBar: View {
+    let sequence: DNASequence
+    @EnvironmentObject var sequenceManager: SequenceManager
+    @ObservedObject private var helpManager = ContextHelpManager.shared
+
+    var body: some View {
+        HStack(spacing: 2) {
+            actionButton(icon: "tag", label: "Feature Collection", tint: .blue,
+                         tooltip: "Open Feature Collection",
+                         helpKey: "toolbar.featureCollection", shortcut: "f") {
+                FeatureCollectionWindowManager.shared.openWindow(for: sequence)
+            }
+
+            actionButton(icon: "list.bullet.rectangle", label: "Sequence Map", tint: .green,
+                         tooltip: "Open sequence map in new window",
+                         helpKey: "toolbar.sequenceMap", shortcut: "m") {
+                SequenceMapWindowManager.shared.openSequenceMapWindow(for: sequence)
+            }
+
+            actionButton(icon: "circle.hexagonpath", label: "Graphic Map", tint: .red,
+                         tooltip: "Open graphical plasmid map in new window",
+                         helpKey: "toolbar.graphicMap", shortcut: "g") {
+                GraphicalMapWindowManager.shared.openGraphicalMapWindow(for: sequence)
+            }
+
+            actionButton(icon: "scissors", label: "Virtual Cutter", tint: .orange,
+                         tooltip: "Open Virtual Cutter",
+                         helpKey: "toolbar.virtualCutter", shortcut: "d") {
+                VirtualCutterWindowManager.shared.openWindow(sequenceManager: sequenceManager)
+            }
+
+            actionButton(icon: "stethoscope", label: "Check Construct", tint: .teal,
+                         tooltip: "Recommend diagnostic digests to verify this construct",
+                         helpKey: "toolbar.checkConstruct") {
+                ConstructCheckWindowManager.shared.openWindow(for: sequence)
+            }
+
+            actionButton(icon: helpManager.isEnabled ? "questionmark.circle.fill"
+                                                     : "questionmark.circle",
+                         label: "Context Help", tint: .purple,
+                         tooltip: "Toggle Context Help (\u{21E7}\u{2318}?)",
+                         helpKey: "toolbar.contextHelpToggle") {
+                helpManager.isEnabled.toggle()
+            }
+
+            Spacer(minLength: 0)
+        }
+        .padding(.horizontal, 8)
+        .padding(.vertical, 4)
+        .background(Color(NSColor.windowBackgroundColor))
+    }
+
+    /// One button: icon above its label, the whole area clickable.
+    ///
+    /// The label is allowed two lines at a readable size rather than one line
+    /// shrunk to fit, and every button reserves the same label height so the
+    /// icons sit on a line with each other whether the label wraps or not.
+    @ViewBuilder
+    private func actionButton(icon: String,
+                              label: String,
+                              tint: Color,
+                              tooltip: String,
+                              helpKey: String,
+                              shortcut: KeyEquivalent? = nil,
+                              action: @escaping () -> Void) -> some View {
+        let button = Button(action: action) {
+            VStack(spacing: 3) {
+                Image(systemName: icon)
+                    .font(.system(size: 17))
+                    .foregroundColor(tint)
+                Text(label)
+                    .font(.system(size: 11))
+                    .foregroundColor(.primary)
+                    .multilineTextAlignment(.center)
+                    .lineLimit(2)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(height: 28, alignment: .top)
+            }
+            .frame(width: 84)
+            .padding(.vertical, 3)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .help(tooltip)
+        .contextHelp(helpKey)
+
+        if let shortcut {
+            button.keyboardShortcut(shortcut, modifiers: [.command, .shift])
+        } else {
+            button
+        }
+    }
+}
 
 // MARK: - Window Close Guard
 /// Invisible NSViewRepresentable that intercepts the window close button.

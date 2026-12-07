@@ -1233,7 +1233,19 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if menu.items.first?.isSeparatorItem == true { menu.removeItem(menu.items.first!) }
     }
     
-    func applicationSupportsSecureRestorableState(_ app: NSApplication) -> Bool { false }
+    /// Window state restoration uses secure coding.
+    ///
+    /// This returned false, which made macOS warn on every launch: from macOS 14
+    /// secure coding is on automatically, but this app declares support back to
+    /// 13.5, so the behaviour differed across the versions it claims to support.
+    /// true is the modern answer and is consistent everywhere.
+    ///
+    /// If windows ever stop reopening as they were after a quit, this is the
+    /// first thing to suspect — restoration silently does nothing when something
+    /// in the saved state is not secure-coding compliant. Nothing here is known
+    /// to be, and Cloner 64 restores its windows through its own window managers
+    /// and frame autosave names rather than through this mechanism.
+    func applicationSupportsSecureRestorableState(_ app: NSApplication) -> Bool { true }
     
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
         guard let sm = sequenceManager else { return .terminateNow }

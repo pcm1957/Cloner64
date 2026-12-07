@@ -85,7 +85,19 @@ struct RestrictionEnzymeListView: View {
                 .toggleStyle(.checkbox)
                 .help("Show only enzymes marked as in your freezer")
                 .contextHelp("enzlist.myEnzymes")
-                
+
+                // Sits beside the filter it affects rather than inside the
+                // Enzyme File menu, where it was all but undiscoverable.
+                // Hidden entirely when there is nothing to clear, so it is not
+                // a permanent invitation to empty the list.
+                if !db.myEnzymeNames.isEmpty {
+                    Button("Clear\u{2026}") { confirmClearMyEnzymes() }
+                        .controlSize(.small)
+                        .font(.system(size: 11))
+                        .help("Unstar every enzyme, emptying your freezer list")
+                        .contextHelp("enzlist.clearMyEnzymes")
+                }
+
                 Spacer()
                 
                 // myEnzymeCount, not myEnzymeNames.count — see the note on
@@ -338,6 +350,27 @@ struct RestrictionEnzymeListView: View {
         case .alertFirstButtonReturn:  db.mergeCustomisations(with: incoming)
         case .alertSecondButtonReturn: db.replaceCustomisations(with: incoming)
         default: return
+        }
+    }
+
+    /// Empty the ★ freezer list, after asking.
+    ///
+    /// Counted with myEnzymeNames rather than myEnzymeCount deliberately: this
+    /// clears every stored name, including any that no longer match an enzyme
+    /// in the database, and the number offered should be the number removed.
+    private func confirmClearMyEnzymes() {
+        let n = db.myEnzymeNames.count
+        let alert = NSAlert()
+        alert.alertStyle = .warning
+        alert.messageText = "Clear your My Enzymes list?"
+        alert.informativeText = "All \(n) starred enzyme\(n == 1 ? "" : "s") will be unstarred, "
+            + "leaving the freezer list empty. No enzyme is deleted and nothing you have "
+            + "added or edited is affected \u{2014} only the stars are removed.\n\n"
+            + "Export first if you want to keep the list. This cannot be undone."
+        alert.addButton(withTitle: "Clear My Enzymes")
+        alert.addButton(withTitle: "Cancel")
+        if alert.runModal() == .alertFirstButtonReturn {
+            db.clearMyEnzymes()
         }
     }
 

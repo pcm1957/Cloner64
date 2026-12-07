@@ -229,7 +229,8 @@ final class UpdateChecker: ObservableObject {
     }
 
     /// Don't pester GitHub on every launch.
-    private static let lastCheckKey = "UpdateChecker.lastCheck"
+    private static let lastCheckKey   = "UpdateChecker.lastCheck"
+    private static let lastSeenTagKey = "UpdateChecker.lastSeenTag"
     private static let minimumInterval: TimeInterval = 60 * 60 * 24   // once a day
 
     /// True when the user has switched the check off in Preferences.
@@ -244,13 +245,17 @@ final class UpdateChecker: ObservableObject {
         guard !Self.isDisabled else { state = .idle; return }
         let last = UserDefaults.standard.object(forKey: Self.lastCheckKey) as? Date
         if let last, Date().timeIntervalSince(last) < Self.minimumInterval {
-            // Already checked today. Show the stored answer rather than nothing.
-            if let cached = UserDefaults.standard.string(forKey: "UpdateChecker.lastSeenTag"),
-               Self.isNewer(cached, than: Self.currentVersion) {
-                state = .updateAvailable(latest: cached, current: Self.currentVersion)
-            } else {
-                state = .upToDate(current: Self.currentVersion)
+            // Already checked today. Re-compare the stored tag against THIS
+            // build's version rather than reusing the stored verdict, so a new
+            // build installed since the last check is judged correctly.
+            guard let cached = UserDefaults.standard.string(forKey: Self.lastSeenTagKey),
+                  let newer = Self.isNewer(cached, than: Self.currentVersion) else {
+                state = .unavailable          // nothing cached, or an unreadable tag
+                return
             }
+            state = newer
+                ? .updateAvailable(latest: cached, current: Self.currentVersion)
+                : .upToDate(current: Self.currentVersion)
             return
         }
         check()
@@ -281,14 +286,21 @@ final class UpdateChecker: ObservableObject {
             }
 
             let latest = Self.normalise(rawTag)
-            UserDefaults.standard.set(Date(), forKey: Self.lastCheckKey)
-            UserDefaults.standard.set(latest, forKey: "UpdateChecker.lastSeenTag")
 
-            if Self.isNewer(latest, than: Self.currentVersion) {
-                state = .updateAvailable(latest: latest, current: Self.currentVersion)
-            } else {
-                state = .upToDate(current: Self.currentVersion)
+            guard let newer = Self.isNewer(latest, than: Self.currentVersion) else {
+                // An unreadable tag, such as "v1.6-beta". Say nothing, and do
+                // not record the check: a tag we cannot read is not an answer,
+                // and caching it would suppress tomorrow's attempt too.
+                state = .unavailable
+                return
             }
+
+            UserDefaults.standard.set(Date(), forKey: Self.lastCheckKey)
+            UserDefaults.standard.set(latest, forKey: Self.lastSeenTagKey)
+
+            state = newer
+                ? .updateAvailable(latest: latest, current: Self.currentVersion)
+                : .upToDate(current: Self.currentVersion)
         } catch {
             state = .unavailable
         }
@@ -305,14 +317,19 @@ final class UpdateChecker: ObservableObject {
 
     /// Compares dotted version numbers component by component, so that 1.10
     /// correctly beats 1.9 (a plain string comparison gets that wrong).
-    /// Any component that is not a number makes the comparison give up and
-    /// return false — better to say nothing than to announce a wrong update.
-    nonisolated static func isNewer(_ candidate: String, than current: String) -> Bool {
+    ///
+    /// Returns nil when either version cannot be read as numbers. That is a
+    /// different answer from false, and the distinction matters: a release
+    /// tagged "v1.6-beta" is unparseable, and this used to return false, which
+    /// the caller showed as "Up to date" — a positive claim made on the
+    /// strength of a comparison that never happened. nil makes the caller say
+    /// nothing instead, which is what an unknown deserves.
+    nonisolated static func isNewer(_ candidate: String, than current: String) -> Bool? {
         let a = normalise(candidate).split(separator: ".").map { Int($0) }
         let b = normalise(current).split(separator: ".").map { Int($0) }
         guard !a.isEmpty, !b.isEmpty,
               !a.contains(where: { $0 == nil }), !b.contains(where: { $0 == nil })
-        else { return false }
+        else { return nil }
         let x = a.map { $0! }, y = b.map { $0! }
         for i in 0..<max(x.count, y.count) {
             let l = i < x.count ? x[i] : 0
